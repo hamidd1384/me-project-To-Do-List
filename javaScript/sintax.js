@@ -35,7 +35,7 @@ const formbtn  = itemform.querySelector ('button');
     
 
     const icon = document.createElement('i');
-    icon.className= 'class="bi bi-x-lg';
+    icon.className= 'bi bi-x-lg';
     li.appendChild(icon)
 
     console.log(icon)
