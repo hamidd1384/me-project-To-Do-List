@@ -187,9 +187,35 @@ header,
 .edit-mode{
     color: #ccc;
 }
-.class-btn-style{
+.class-btn{
+    background-color: #424244;
+     width: 100%;
+    margin-top: 18px;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+
+    background: #424244;
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    transition: .3s;
+}
+.class-btn:hover {
+    color-scheme: #ccc;
     background-color: #424244;
 }
-.class-btn-style:hover {
-    color-scheme: #ccc;
-}
+
+
+/*===========*\
+/* -style */
+/* .class-btn */
