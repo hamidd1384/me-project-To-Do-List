@@ -189,4 +189,3 @@ clearbtn.addEventListener('click', clearitem)
 filter.addEventListener('input' , filterItems)     //  اینپوت فیلتر ایتم 
 document.addEventListener('DOMContentLoaded', displayItems)  // <!DOCTYPE html> ایونت برای ثپت دیتا در زمان لود شدن  
 checkd()
-   console.log('and')
