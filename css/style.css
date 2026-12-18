@@ -27,9 +27,9 @@ header,
     color: white;
     margin-bottom: 35px;
     text-align: center;
-    font-weight: 700;
+    font-weight: 300;
     /* font-family: "font-test" ,sans-serif; */
-    /* font-family: "font-t" ,sans-serif; */
+    font-family: "font-h1";
 
 }
 
@@ -80,8 +80,7 @@ header,
 
     font-size: 16px;
     font-weight: 600;
-    /* font-family: "font-test" ,sans-serif; */
-
+    font-family:"font-h1";
     cursor: pointer;
 
     display: flex;
