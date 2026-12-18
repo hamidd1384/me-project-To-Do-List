@@ -28,6 +28,9 @@ header,
     margin-bottom: 35px;
     text-align: center;
     font-weight: 700;
+    /* font-family: "font-test" ,sans-serif; */
+    /* font-family: "font-t" ,sans-serif; */
+
 }
 
 .item-form {
@@ -77,6 +80,7 @@ header,
 
     font-size: 16px;
     font-weight: 600;
+    /* font-family: "font-test" ,sans-serif; */
 
     cursor: pointer;
 
