@@ -6,15 +6,50 @@
 
 body {
     min-height: 100vh;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    padding: 50px 20px;
+    /* font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; */
+    background: linear-gradient(135deg, #6f7179, #764ba2);
+    /* padding: 50px 20px; */
+}
+       
+.header-project{
+    height: 100px;
+    width: 100%;
+    background-color: #ccc;
+    border-radius: 0px 0px 10px 10px;
+}
+.main-project{
+      display: flex;
+     justify-content: center;
+    height: auto;
+    width: auto;
+    margin-top: 20px;
+    background-color:rgb(156, 153, 145) ;
+}
+.div-main-form{
+    width: 700px;
+    height: auto;
+    background-color: #dc2626;
+    /* background-color: #dc2626;     //  لازم میشه    \\ */
+}
+.form-style {
+    background: rgb(37, 36, 36);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
 }
 
-header,
-.item-form,
-.filter-box,
-.item-style,
+.h2-style-title-form{
+   color: #ccc;
+}
+.div-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+
+
 .clear-btn {
     width: 100%;
     max-width: 700px;
@@ -29,22 +64,22 @@ header,
     text-align: center;
     font-weight: 300;
     /* font-family: "font-test" ,sans-serif; */
-    font-family: "font-h1";
+    /* font-family: "font-h1"; */
 
 }
 
-.item-form {
-    background: white;
+/* .form-style {
+    background: rgb(37, 36, 36);
     padding: 25px;
     border-radius: 18px;
     box-shadow: 0 15px 40px rgba(0,0,0,.15);
-}
+} */
 
-.div-form {
+/* .div-form {
     display: flex;
     flex-direction: column;
     gap: 10px;
-}
+} */
 
 .div-form label {
     font-size: 15px;
@@ -53,7 +88,7 @@ header,
 }
 
 .input-class {
-    width: 100%;
+    width: 400px;
     height: 52px;
     padding: 0 15px;
     border: 2px solid #e5e7eb;
@@ -69,12 +104,11 @@ header,
 }
 
 .button-s {
-    width: 100%;
+    width: 200px;
     margin-top: 18px;
     border: none;
     border-radius: 12px;
     padding: 14px;
-
     background: #667eea;
     color: white;
 
@@ -106,17 +140,18 @@ header,
 }
 
 .item-style li {
-    background: white;
-
+    background: rgb(4, 64, 155);
+    width: 500px;
     padding: 16px 20px;
     margin-bottom: 12px;
-
+    
     border-radius: 14px;
-
+    font-family: font-test;
+    font-weight: 250px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-
+    color: #ccc;
     box-shadow: 0 5px 15px rgba(0,0,0,.08);
 
     transition: .3s;
@@ -138,7 +173,7 @@ header,
 }
 
 .clear-btn {
-    width: 100%;
+    width: 60%;
     max-width: 700px;
 
     display: block;
@@ -169,9 +204,13 @@ header,
     min-height: 18px;
 }
 .todo-item {
+     width: 60%;
     background: white;
     padding: 16px 20px;
     margin-bottom: 12px;
+    font-family: "font-h1";
+     font-family: 'font-test';
+    /* font-size: 25px; */
 
     border-radius: 14px;
 
@@ -180,7 +219,7 @@ header,
     align-items: center;
 
     box-shadow: 0 5px 15px rgba(0,0,0,.08);
-
+    
     transition: .3s;
 }
 
@@ -192,7 +231,7 @@ header,
 }
 .class-btn{
     background-color: #424244;
-     width: 100%;
+     width: 60%;
     margin-top: 18px;
     border: none;
     border-radius: 12px;

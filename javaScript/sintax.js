@@ -15,7 +15,7 @@ const formbtn  = itemform.querySelector ('button');
 
 let isEditItem = false;    // هست true یا false  مقدارش
 
-           //  افزودن ایتم به تب  \\
+           //  افزودن ایتم از لوکال استوریج  به تب  \\
            function displayItems() {
             let itemseve = getitemfromstorag();
        itemseve.forEach(item => { 
@@ -23,13 +23,12 @@ let isEditItem = false;    // هست true یا false  مقدارش
            });
        checkd();
            }
-          // تابه //
+          //  form is subnit \\ فورم سابمیت  شد 
    function addItem(e) {
-
     e.preventDefault();
 
-    const newItem = input.value;    // متغیر مقدار ایتم 
-    if(newItem == '') {            // شرط که اگه اینپوت خالی بود بیاد و ارور بده 
+     const newItem = input.value;    // متغیر مقدار ایتم 
+     if(newItem == '') {            // شرط که اگه اینپوت خالی بود بیاد و ارور بده 
       valuediv.innerHTML= 'plaese add in item';      // ارور خالی بودن 
       return;        // ریترن کنه و از تابه بزنه بیرون 
     }else{               // اگه شرط اشتباه شد ارور حذف بشه 
@@ -58,21 +57,22 @@ additemTODOM(newItem)
 seveitemtostorage(newItem)
   checkd()
    }
+   // چک  کننده وجودایتم اگهر بود true
    function checifitemexissts(item) {
-      const itemtostorage = getitemfromstorag(); 
-      return itemtostorage.includes(item)
+       const itemtostorage = getitemfromstorag(); 
+       return  itemtostorage.includes(item);
+        
    }
        //     add item  to document      \\
     function additemTODOM(item) {
-       //helo
+       // ساخت ایتم 
   const li = document.createElement('li');
     li.className= 'todo-item';
     li.textContent= item;
-    
+    //    ساخت ایکون ایتم 
     const icon = createIcon('bi bi-x-lg hed')
+    // icon.innerHTML= '+'
     li.appendChild(icon)
-    // console.log(icon)
-
     itemlist.append(li);
     input.value = ''
     }
@@ -84,6 +84,7 @@ seveitemtostorage(newItem)
         localStorage.setItem('itemstostorage', JSON.stringify(additemtostorage));
     }
    function getitemfromstorag() {
+
     let additemtostorage;
        if(localStorage.getItem('itemstostorage') === null) {
         additemtostorage = [];
@@ -92,10 +93,9 @@ seveitemtostorage(newItem)
        }
        return additemtostorage;
    }
-   //    icon \\
+      // icon \\
   function createIcon(classes) {
     const icon = document.createElement('i');
-    // icon.textContent='+'
     icon.className= classes;
     return icon;
 
@@ -150,7 +150,7 @@ seveitemtostorage(newItem)
       input.value = item.textContent; 
       formbtn.innerHTML = 'Update Item'
       formbtn.classList.replace('button-s' , 'class-btn')
-         }
+          }
       // check item is  difault 
   function checkd() {
      const iteme = document.querySelectorAll('li');
@@ -180,6 +180,14 @@ seveitemtostorage(newItem)
 
         });
       }
+      function clickfilter(){
+        const itemsete = itemlist.querySelectorAll('li').forEach((iteem => iteem.classList.remove('edit-mode')));
+            // editmooditem.remove();
+            formbtn.classList.replace( 'class-btn' , 'button-s')
+            input.value = ''
+
+
+      }
 
 
      //   Event listener   \\
@@ -187,6 +195,12 @@ itemform.addEventListener('submit', addItem)
 itemlist.addEventListener('click', onclicke)
 clearbtn.addEventListener('click', clearitem)
 filter.addEventListener('input' , filterItems)     //  اینپوت فیلتر ایتم 
+filter.addEventListener('click' , clickfilter)    //  اینپوت فیلتر ایتم 
 document.addEventListener('DOMContentLoaded', displayItems)  // <!DOCTYPE html> ایونت برای ثپت دیتا در زمان لود شدن  
 checkd()
   
+
+
+// let addname  = 'hamidd1384'
+
+// console.log(addname)
