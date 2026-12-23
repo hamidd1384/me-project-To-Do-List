@@ -25,8 +25,9 @@ let isEditItem = false;    // هست true یا false  مقدارش
            }
           //  form is subnit \\ فورم سابمیت  شد 
    function addItem(e) {
-    e.preventDefault();
 
+    e.preventDefault();
+    
      const newItem = input.value;    // متغیر مقدار ایتم 
      if(newItem == '') {            // شرط که اگه اینپوت خالی بود بیاد و ارور بده 
       valuediv.innerHTML= 'plaese add in item';      // ارور خالی بودن 
