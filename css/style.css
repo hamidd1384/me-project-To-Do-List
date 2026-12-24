@@ -318,9 +318,9 @@ body::after {
 
 .edit-mode {
     background: #37395e !important;
-    border: 1px solid #8795ee !important;
+    /* border: 1px solid #8795ee !important; */
     color: #ffffff !important;
-    box-shadow: 0 0 0 3px rgba(135, 149, 238, 0.10);
+    box-shadow: 0 0 9   px 4px  rgba(135, 149, 238, 0.10);
 }
 
 /* Clear all button */

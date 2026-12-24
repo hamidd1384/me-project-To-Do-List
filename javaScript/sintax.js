@@ -1,4 +1,4 @@
-
+  import 'bootstrap/dist/css/bootstrap.min.css';
 const itemform = document.getElementById('item-form');   
  
 const input    = document.getElementById('item-input');   
@@ -37,13 +37,9 @@ let isEditItem = false;    // هست true یا false  مقدارش
     };
     if(isEditItem){
           const editmooditem = itemlist.querySelector('.edit-mode');
-          // console.log(editmooditem.textContent)
           // توی  removeitemfromstorag() => مقدار جدید بهش داده میشه برای فیلتر و حذف
-                //  مقدارش رو از ایتم که روش کلیک شده میگیره  removeitemfromstorag() 
-          removeitemfromstorage(editmooditem.textContent)
-           editmooditem.remove();
-           formbtn.innerHTML = "<iclass=' bi bi-plus'></i> Add Item";
-           formbtn.classList.replace( 'class-btn' , 'button-s')
+            //  مقدارش رو از ایتم که روش کلیک شده میگیره  removeitemfromstorag() 
+          checkfortem(editmooditem)
            isEditItem = false;
     } else {
       if(checifitemexissts(newItem)) {
@@ -58,6 +54,12 @@ additemTODOM(newItem)
 seveitemtostorage(newItem)
   checkd()
    }
+   function checkfortem(itemcheck) {
+            removeitemfromstorage(itemcheck.textContent);
+           itemcheck.remove();
+           formbtn.innerHTML = "<iclass=' bi bi-plus'></i> Add Item";
+           formbtn.classList.replace( 'class-btn' , 'button-s')
+   }
    // چک  کننده وجودایتم اگهر بود true
    function checifitemexissts(item) {
        const itemtostorage = getitemfromstorag(); 
@@ -71,9 +73,10 @@ seveitemtostorage(newItem)
     li.className= 'todo-item';
     li.textContent= item;
     //    ساخت ایکون ایتم 
-    const icon = createIcon('bi bi-x-lg hed')
-    // icon.innerHTML= '+'
+    const icon = createIcon('bi bi-trash3 hed');
+    const edit = createIconEdit("bi bi-pencil-square edit")
     li.appendChild(icon)
+    li.appendChild(edit)
     itemlist.append(li);
     input.value = ''
     }
@@ -94,8 +97,19 @@ seveitemtostorage(newItem)
        }
        return additemtostorage;
    }
+   function createdivicon() {
+      const divicon = document.createElement('div');
+    li.appendChild(divicon)
+    // li.appendChild(edit)
+   }
       // icon \\
   function createIcon(classes) {
+    const icon = document.createElement('i');
+    icon.className= classes;
+    return icon;
+
+  }
+  function createIconEdit(classes) {
     const icon = document.createElement('i');
     icon.className= classes;
     return icon;
@@ -108,15 +122,21 @@ seveitemtostorage(newItem)
       removitem(e.target.parentElement);
        removeitemfromstorage(e.target.parentElement.textContent);
     }else {
-      // اپدیت  ایتم 
+      if(e.target.classList.contains('edit')) {
       UpdateItem(e.target)
+      isEditItem = true;
+      }
     }
   }
       //    clearitem    \\
       function clearitem() {
          itemlist.innerHTML = '';
          localStorage.removeItem('itemstostorage');
+         formbtn.classList.replace( 'class-btn' , 'button-s');
+         formbtn.innerHTML = "<iclass=' bi bi-plus'></i> Add Item";
+         input.value = '';
          checkd()
+          isEditItem = false;
       }
                //        حذف ایتم  
     function removitem(item) {
@@ -142,8 +162,6 @@ seveitemtostorage(newItem)
       }
          // اپدیت ایتم 
     function UpdateItem(item) {
-
-      isEditItem = true;
    
       const itemsete = itemlist.querySelectorAll('li').forEach((iteem => iteem.classList.remove('edit-mode')));
 
@@ -181,27 +199,23 @@ seveitemtostorage(newItem)
 
         });
       }
-      function clickfilter(){
+      function clickinpufilter(){
         const itemsete = itemlist.querySelectorAll('li').forEach((iteem => iteem.classList.remove('edit-mode')));
             // editmooditem.remove();
             formbtn.classList.replace( 'class-btn' , 'button-s')
-            input.value = ''
-
-
+            formbtn.innerHTML = "<iclass=' bi bi-plus'></i> Add Item";
+            valuediv.innerHTML='';
+            input.value = '';
+            isEditItem = false;
       }
-
-
      //   Event listener   \\
 itemform.addEventListener('submit', addItem)
 itemlist.addEventListener('click', onclicke)
 clearbtn.addEventListener('click', clearitem)
 filter.addEventListener('input' , filterItems)     //  اینپوت فیلتر ایتم 
-filter.addEventListener('click' , clickfilter)    //  اینپوت فیلتر ایتم 
+filter.addEventListener('click' , clickinpufilter)    //  اینپوت فیلتر ایتم 
 document.addEventListener('DOMContentLoaded', displayItems)  // <!DOCTYPE html> ایونت برای ثپت دیتا در زمان لود شدن  
 checkd()
-  
-
-
 // let addname  = 'hamidd1384'
 
 // console.log(addname)
